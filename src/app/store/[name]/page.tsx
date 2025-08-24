@@ -4,12 +4,15 @@
 import React, { useState } from "react";
 import { categories, products, store } from "@/api/mocke-data";
 import SingleStoreHeaderComponet from "../components/store-header";
+import CartPage from "@/app/cart/page";
 
 export default function SingleStorePage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [cart, setCart] = useState<any>({});
   const [searchQuery, setSearchQuery] = useState("");
   const [showCart, setShowCart] = useState(false);
+  const [showCartPage, setShowCartPage] = useState(false);
+
 
   const filteredProducts = products.filter((product) => {
     const matchesCategory =
@@ -54,7 +57,15 @@ export default function SingleStorePage() {
   };
 
   return (
-    <div className='min-h-screen bg-gray-50'>
+    <>
+     {showCartPage ? (
+  <CartPage 
+    cart={cart} 
+    updateCart={setCart}
+    onBackToStore={() => setShowCartPage(false)}
+  />
+) : 
+        <div className='min-h-screen bg-gray-50'>
       <SingleStoreHeaderComponet
         addToCart={addToCart}
         getCartItemsCount={getCartItemsCount}
@@ -91,7 +102,11 @@ export default function SingleStorePage() {
                 </div>
                 <button
                   className='bg-white text-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-blue-50 transition-colors'
-                  disabled={getCartTotal() < store.minOrder}
+                //   disabled={getCartTotal() < store.minOrder}
+            onClick={() => {setShowCartPage(true)
+
+                console.log('FFFFFFFFFFFFFffffff')
+            }}
                 >
                   View Cart
                 </button>
@@ -101,5 +116,8 @@ export default function SingleStorePage() {
         </div>
       )}
     </div>
+}
+    
+    </>
   );
 }

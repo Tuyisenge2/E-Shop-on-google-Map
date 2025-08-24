@@ -16,6 +16,9 @@
 # next.js
 /.next/
 /out/
+package-lock.json
+./package-lock.json
+.package-lock.json
 
 # production
 /build
